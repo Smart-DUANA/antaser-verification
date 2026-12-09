@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "antaser": {
+      "type": "http",
+      "url": "https://antaser-mcp.zakarius.com/mcp/"
+    }
+  }
+}

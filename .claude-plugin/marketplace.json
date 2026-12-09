@@ -1,0 +1,17 @@
+{
+  "name": "antaser",
+  "owner": {
+    "name": "Antaser",
+    "url": "https://antaser.zakarius.com"
+  },
+  "metadata": {
+    "description": "Plugins Antaser pour la vérification des importations au Togo."
+  },
+  "plugins": [
+    {
+      "name": "antaser-verification",
+      "source": "./",
+      "description": "Vérification de bout en bout d'une importation au Togo à partir d'un BESC : pièces, DDU, classement (Code des douanes du Togo, TEC CEDEAO), valeur, liquidation et simulation, constat motivé avec sources."
+    }
+  ]
+}

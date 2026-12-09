@@ -1,0 +1,18 @@
+interface:
+  display_name: Antaser BESC
+  short_description: Rechercher, contrôler et analyser les BESC Antaser
+  default_prompt: Utilise $antaser-besc pour retrouver ce BESC dans Antaser, vérifier la cohérence du dossier et me faire un rapport.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+dependencies:
+  tools:
+  - type: mcp
+    value: Antaser
+    description: Serveur MCP Antaser BESC — outils antaser_rechercher_besc, antaser_obtenir_besc, antaser_lister_documents, antaser_telecharger_document, antaser_mon_abonnement (https://antaser-mcp.zakarius.com/mcp/)
+policy:
+  allow_implicit_invocation: true
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas

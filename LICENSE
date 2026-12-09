@@ -1,0 +1,9 @@
+Copyright (c) 2026 Antaser. Tous droits réservés.
+
+Ce dépôt est public pour permettre l'installation et la mise à jour automatique du plugin par les
+abonnés d'Antaser. Sa publication n'accorde aucun droit de copie, de modification ou de redistribution
+en dehors de cet usage, sauf accord écrit d'Antaser. Les outils appelés par le plugin restent réservés
+aux comptes Antaser disposant d'un abonnement actif.
+
+Exception : le skill `skills/lex-corpus` est adapté de Smart-DUANA/lex-duana-ai et reste sous licence
+MIT (texte dans `skills/lex-corpus/LICENSE`).

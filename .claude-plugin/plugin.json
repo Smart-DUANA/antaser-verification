@@ -1,0 +1,21 @@
+{
+  "name": "antaser-verification",
+  "version": "0.2.1",
+  "description": "Vérification de bout en bout d'une importation au Togo à partir d'un BESC : pièces, DDU, classement et corpus douanier, valeur, liquidation et simulation, constat motivé avec sources. Un seul connecteur : Antaser (BESC, DUANA, Lex).",
+  "author": {
+    "name": "Antaser",
+    "url": "https://antaser.zakarius.com"
+  },
+  "homepage": "https://antaser.zakarius.com/outils-ia",
+  "repository": "https://github.com/Smart-DUANA/antaser-verification",
+  "license": "LicenseRef-Proprietary",
+  "keywords": [
+    "douane",
+    "togo",
+    "besc",
+    "ddu",
+    "liquidation",
+    "tec-cedeao",
+    "verification"
+  ]
+}
