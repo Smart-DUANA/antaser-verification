@@ -49,7 +49,7 @@ Sous le tableau, pour chaque écart de classement : la note ou la règle génér
 - Simulation `duana_simulate_duties` déclaré contre proposé.
 - Mention : les liquidations DUANA sont indicatives ; pour chaque article, le taux de DD retenu et la ligne Lex (édition, version) d'où il vient.
 - Écart total en FCFA, signe compris (complément ou trop-perçu), et sa décomposition par cause : classement, valeur, glissement, régime ou code additionnel.
-- Résultat de la contre-vérification (`verificateur-liquidation`) si elle a été faite.
+- Résultat de la contre-vérification (agent `verificateur-liquidation` ou skill `contre-verification-liquidation`) si elle a été faite.
 
 ## 5. Constat
 

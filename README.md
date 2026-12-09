@@ -21,7 +21,8 @@ Plugin de vérification de bout en bout d'une importation au Togo qui a un BESC.
 | skill `projet-ddu` | Déclaration proposée à partir d'un BL, d'un BESC ou d'un conteneur |
 | skill `antaser-besc` | Recherche et lecture des BESC et de leurs pièces |
 | skill `lex-corpus` | Lecture et citation du corpus douanier |
-| agent `verificateur-liquidation` | Contre-calcul indépendant de la liquidation |
+| skill `contre-verification-liquidation` | Contre-calcul indépendant de la liquidation (tous clients) |
+| agent `verificateur-liquidation` | Même contre-calcul, dans un contexte séparé (Claude) |
 
 ## Installation
 
@@ -36,6 +37,19 @@ Plugin de vérification de bout en bout d'une importation au Togo qui a un BESC.
   ```
 
   Puis, dans `/plugin` > Marketplaces, activer la mise à jour automatique du marketplace `antaser`.
+
+- **Codex (OpenAI)** :
+
+  ```text
+  codex plugin marketplace add Smart-DUANA/antaser-verification
+  codex plugin add antaser-verification@antaser
+  codex mcp login antaser
+  ```
+
+  Mises à jour : `codex plugin marketplace upgrade`.
+- **ChatGPT (offres Business, Enterprise, Edu)** : l'administrateur de l'espace de travail importe le dépôt `Smart-DUANA/antaser-verification` comme marketplace (console d'administration, **Plugins** > **Ajouter** > **Importer un marketplace**). ChatGPT vérifie les mises à jour chaque jour.
+
+Dans ChatGPT et Codex, la contre-vérification de la liquidation passe par le skill `contre-verification-liquidation` : ces clients n'utilisent pas l'agent.
 
 **Autre possibilité : le zip** du portail Antaser (page **Outils IA**), à importer comme plugin depuis un fichier. Il faut alors le réimporter à chaque nouvelle version.
 
