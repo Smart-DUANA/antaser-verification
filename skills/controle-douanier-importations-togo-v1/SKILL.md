@@ -10,7 +10,7 @@ description: >-
   la valeur CAF », « répartir fret et assurance », « déclaration proposée »,
   « confronter à la DDU », « reproduire la liquidation SYDONIA ».
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   author: Antaser
 ---
 
@@ -39,6 +39,7 @@ Les dossiers sont togolais : les textes applicables sont fixés, ne pas les cher
 
 ## Invariants
 
+- Poser toute question à l'utilisateur avec `AskUserQuestion` (options, recommandation en premier), jamais seulement en texte dans la conversation : voir la règle « Questions à l'utilisateur » du skill `verifier-dossier`.
 - Ne jamais remplacer silencieusement une pièce fournie par une pièce retrouvée ; signaler les divergences.
 - Appliquer le Code des douanes du Togo et le TEC CEDEAO, rien d'autre (voir « Textes applicables : Togo »).
 - Fonder le classement TEC CEDEAO, les taux de DD, les unités et les métadonnées sur Lex (`lex_*`). Citer Lex, y compris lorsque le corpus est en `staging`.

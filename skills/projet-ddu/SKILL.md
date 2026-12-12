@@ -8,7 +8,7 @@ description: >-
   déclaration aurait dû être déposée », « propose une déclaration pour ce
   BL/conteneur », ou quand le skill verifier-dossier n'a pas de DDU à contrôler.
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   author: Antaser
 ---
 
@@ -25,6 +25,8 @@ Identifiant du dossier : BL, BESC ou conteneur, suivi de l'année. Régime : cel
 5. **Déclaration proposée** : regroupement par taux de DD, onze articles au plus, fiscalité spécifique à part (`controle-douanier-importations-togo-v1`, `references/declaration-proposee.md`) ; total du scénario strict en parallèle.
 6. **Liquider** chaque article avec `duana_calculate_duties` (code TEC, CAF en FCFA, régime, code additionnel vérifié par `duana_get_code_additionnel_info`, origine, poids brut, et `dd_rate` = taux DD lu dans Lex, en fraction). Comparer déclaration proposée et scénario strict avec `duana_simulate_duties` (`base_dd_rate` obligatoire).
 7. **Présenter** le projet selon la règle de livrable du skill `verifier-dossier` (artefact HTML par défaut).
+
+Toute question à l'utilisateur (BESC candidat à retenir, taux de change, régime, pièce manquante) passe par `AskUserQuestion`, avec options et recommandation en premier, selon la règle « Questions à l'utilisateur » du skill `verifier-dossier` ; jamais par une question écrite seulement dans la conversation.
 
 DDU de l'opérateur fournie : la confronter article par article (code, poids, valeur, chaque taxe), appliquer le skill `detection-glissement-valeur` et chiffrer l'écart. Sans DDU, ne jamais présenter un complément de droits comme acquis.
 
