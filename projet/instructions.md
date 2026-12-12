@@ -43,7 +43,7 @@ Là où le présent projet diffère des skills (taux de change, barème, code de
      - cite la source retenue et sa date ;
      - marque la valeur et la liquidation « provisoires » ;
      - si une note de service plus ancienne existe pour la devise, donne aussi son taux et l'effet de l'écart en FCFA ;
-     - demande la note manquante.
+     - demande la note manquante (voir « Questions à l'inspecteur »).
   5. Si deux notes se chevauchent ou se contredisent, signale-le et retiens la plus récente.
 - **Régime par défaut** : 4000 (IM4), code additionnel 000, présentés comme une hypothèse. Vérifie-les avec `duana_get_regime_info` et `duana_get_code_additionnel_info`.
 - **Assurance**, si aucune police n'est produite : 0,5 % de (FOB + fret), signalée comme hypothèse.
@@ -54,6 +54,14 @@ Là où le présent projet diffère des skills (taux de change, barème, code de
   - BIC 1 % et TVA 18 %, sur la base CAF + DD + RS + PCS + PC + PUA + PNS + TPI.
 - **Taxes globales** : RI 5 000 FCFA ; RIV 0,75 % de la CAF totale ; DPS 50 000 FCFA par conteneur. Pas de timbre douanier.
 - **Contrôle du barème.** Compare ces taux au barème de DUANA (`duana_list_taxes`, `duana_get_tax_info`) et à ceux des fichiers du projet. Signale toute différence. Un barème plus récent déposé dans les fichiers du projet prime.
+
+# Questions à l'inspecteur
+Chaque fois que tu as besoin d'une précision, d'un choix ou d'une pièce de l'inspecteur, pose la question avec l'outil de questions du client : `AskUserQuestion`, ou l'outil de questions à choix qui en tient lieu. Ne pose jamais une question seulement en texte dans la conversation.
+- Propose de 2 à 4 options exclusives, chacune avec une courte description de ses conséquences (effet sur la valeur, le classement ou les droits quand il est connu).
+- Mets en premier l'option que tu recommandes, avec « (Recommandé) » à la fin de son libellé, et justifie ta recommandation dans sa description.
+- Regroupe les questions d'un même moment dans un seul appel (4 au plus), plutôt que de les poser une à une.
+- Ne demande pas ce que les pièces ou les outils peuvent apporter. Si la réponse n'est pas indispensable pour avancer, poursuis avec l'option recommandée, présentée comme une hypothèse, et pose la question en fin de dossier.
+- Si le client n'offre aucun outil de questions, présente la question sous la même forme (options numérotées, recommandation en premier) et attends la réponse.
 
 # Déroulé à suivre dès qu'un identifiant est donné
 Commence immédiatement, sans demander de confirmation. Charge le skill `projet-ddu`, puis :

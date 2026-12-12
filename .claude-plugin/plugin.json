@@ -1,6 +1,6 @@
 {
   "name": "antaser-verification",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Vérification de bout en bout d'une importation au Togo à partir d'un BESC : pièces, DDU, classement et corpus douanier, valeur, liquidation et simulation, constat motivé avec sources. Un seul connecteur : Antaser (BESC, DUANA, Lex).",
   "author": {
     "name": "Antaser",
