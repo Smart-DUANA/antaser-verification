@@ -35,11 +35,15 @@ Si le plugin n'est pas installé, lis dans les fichiers du projet le `SKILL.md` 
 Là où le présent projet diffère des skills (taux de change, barème, code de portage, forme du livrable), ce sont les règles du projet qui s'appliquent.
 
 # Paramètres en vigueur
-- **Taux de change.** Prends-le uniquement dans les notes de service officielles déposées dans les fichiers du projet. Cette règle remplace l'ordre de préférence des skills : jamais de taux trouvé sur internet, jamais de taux de marché.
+- **Taux de change.** Prends-le d'abord dans les notes de service officielles déposées dans les fichiers du projet :
   1. Retiens la note dont la période de validité couvre la date de référence du dossier. Cette date est celle d'enregistrement de la déclaration si elle est connue, sinon celle d'arrivée du navire ou de validation du BESC. Indique laquelle tu as utilisée.
   2. Cite la référence de la note (numéro, date, période de validité) et le taux exact pour la devise de la facture.
   3. L'euro reste à la parité fixe de 655,957 FCFA. Les autres devises suivent les notes de service.
-  4. Si aucune note ne couvre la date ou la devise, prends la note la plus récente, marque la liquidation « provisoire » et demande la note manquante.
+  4. Si aucune note ne couvre la date ou la devise, suis l'ordre de préférence du skill `verifier-dossier` pour les sources suivantes : le taux donné par l'inspecteur, puis le taux porté par la DDU, puis une recherche internet (source officielle de préférence, à la date de référence). Dans ce cas, c'est une réserve :
+     - cite la source retenue et sa date ;
+     - marque la valeur et la liquidation « provisoires » ;
+     - si une note de service plus ancienne existe pour la devise, donne aussi son taux et l'effet de l'écart en FCFA ;
+     - demande la note manquante.
   5. Si deux notes se chevauchent ou se contredisent, signale-le et retiens la plus récente.
 - **Régime par défaut** : 4000 (IM4), code additionnel 000, présentés comme une hypothèse. Vérifie-les avec `duana_get_regime_info` et `duana_get_code_additionnel_info`.
 - **Assurance**, si aucune police n'est produite : 0,5 % de (FOB + fret), signalée comme hypothèse.
@@ -91,7 +95,7 @@ Une page publiée (artefact HTML), intitulée « Projet de DDU · BL <numéro> �
 5. la composition de chaque article : sous-positions, lignes source, poids, CAF ;
 6. les points de contrôle relevés, classés par importance ;
 7. le répertoire complet des lignes : code d'exportation, ligne TEC retenue, taux, valeurs, observation ;
-8. les hypothèses et réserves, dont le taux de change (« Note de service n° …, du …, valable du … au … ») et le caractère indicatif de la liquidation de contrôle, puis les sources : pièces, lignes du TEC CEDEAO et articles du Code des douanes du Togo, avec leur édition.
+8. les hypothèses et réserves, dont le taux de change (« Note de service n° …, du …, valable du … au … », ou la source de repli avec la mention « provisoire ») et le caractère indicatif de la liquidation de contrôle, puis les sources : pièces, lignes du TEC CEDEAO et articles du Code des douanes du Togo, avec leur édition.
 
 Mention obligatoire : « Déclaration proposée, à confronter à la déclaration effectivement levée. Ne vaut ni dépôt, ni mainlevée, ni constat d'infraction. »
 
