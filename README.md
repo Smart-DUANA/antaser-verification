@@ -23,6 +23,7 @@ Plugin de vérification de bout en bout d'une importation au Togo qui a un BESC.
 | skill `lex-corpus` | Lecture et citation du corpus douanier |
 | skill `contre-verification-liquidation` | Contre-calcul indépendant de la liquidation (tous clients) |
 | agent `verificateur-liquidation` | Même contre-calcul, dans un contexte séparé (Claude) |
+| `projet/instructions.md` | Instructions du projet « Contrôle de dossiers » (Claude ou ChatGPT) |
 
 ## Installation
 
@@ -56,6 +57,20 @@ Dans ChatGPT et Codex, la contre-vérification de la liquidation passe par le sk
 Ensuite, connectez le connecteur **Antaser** avec votre compte (OAuth) : l'URL est `https://antaser-mcp.zakarius.com/mcp/`.
 
 Les outils `duana_*` et `lex_*` sont réservés aux abonnements actifs, avec un quota journalier selon la formule. L'outil `antaser_mon_abonnement` explique un accès refusé.
+
+## Projet « Contrôle de dossiers »
+
+Pour traiter les dossiers dans un projet Claude ou ChatGPT :
+
+1. Installer le plugin et connecter le connecteur Antaser (voir ci-dessus).
+2. Créer un projet, par exemple « Contrôle de dossiers Antaser ».
+3. Coller le contenu de `projet/instructions.md` dans les instructions du projet. La page **Outils IA** du portail l'affiche avec un bouton Copier.
+4. Déposer dans les fichiers du projet les notes de service sur les taux de change en vigueur, et le barème des taxes s'il a changé.
+5. Dans une conversation du projet, activer le connecteur Antaser, désactiver les anciens connecteurs DUANA et Lex, puis donner un numéro de BL, de BESC ou de conteneur.
+
+Sans plugin (offres ChatGPT sans import de marketplace), joindre aussi au projet les fichiers `SKILL.md` des skills.
+
+À chaque nouvelle version du plugin, recoller les instructions si elles ont changé.
 
 ## Limites
 
