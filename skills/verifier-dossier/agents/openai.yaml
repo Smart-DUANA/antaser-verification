@@ -1,0 +1,11 @@
+interface:
+  display_name: Vérifier un dossier
+  short_description: Vérification de bout en bout d'une importation qui a un BESC
+  default_prompt: Utilise $verifier-dossier pour vérifier ce dossier et me livrer le constat.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+dependencies:
+  tools:
+  - type: mcp
+    value: Antaser
+    description: Connecteur Antaser (https://antaser-mcp.zakarius.com/mcp/) — BESC, et pour les abonnés les outils duana_* et lex_*

@@ -1,0 +1,11 @@
+interface:
+  display_name: Glissement de valeur
+  short_description: Répartition de la valeur entre articles à taux différents
+  default_prompt: Utilise $detection-glissement-valeur pour contrôler la répartition de la valeur de cette DDU.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+dependencies:
+  tools:
+  - type: mcp
+    value: Antaser
+    description: Connecteur Antaser (https://antaser-mcp.zakarius.com/mcp/) — BESC, et pour les abonnés les outils duana_* et lex_*

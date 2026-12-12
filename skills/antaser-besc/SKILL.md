@@ -1,6 +1,6 @@
 ---
 name: antaser-besc
-version: 2.0.1
+version: 2.0.2
 description: Rechercher, consulter, contrôler et analyser les BESC/ECTN (Bordereaux Électroniques de Suivi des Cargaisons) via le serveur MCP Antaser — retrouver un dossier par numéro ECTN, BL, conteneur ou texte libre, lire la fiche détaillée (parties, navire, ports, valeurs FOB/fret/assurance, conteneurs, sous-entrées, factures, connaissements), inventorier et ouvrir les PDF joints (BESC, factures, connaissements, documents douaniers), rapprocher les données déclarées et extraites, produire un rapport de contrôle et expliquer l'état de l'abonnement Antaser. Utiliser ce skill dès qu'une demande mentionne Antaser, BESC, ECTN, un numéro BE/TG/…, un connaissement ou un conteneur à retrouver, les pièces jointes d'un BESC, un contrôle de cohérence d'une cargaison ou une analyse douanière fondée sur un dossier Antaser.
 metadata:
   author: Antaser

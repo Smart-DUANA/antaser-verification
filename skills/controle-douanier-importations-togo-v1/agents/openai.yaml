@@ -1,0 +1,11 @@
+interface:
+  display_name: Contrôle douanier Togo
+  short_description: Méthode de contrôle documentaire et tarifaire d'une importation
+  default_prompt: Utilise $controle-douanier-importations-togo-v1 pour contrôler ce dossier.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+dependencies:
+  tools:
+  - type: mcp
+    value: Antaser
+    description: Connecteur Antaser (https://antaser-mcp.zakarius.com/mcp/) — BESC, et pour les abonnés les outils duana_* et lex_*

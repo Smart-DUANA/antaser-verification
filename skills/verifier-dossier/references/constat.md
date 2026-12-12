@@ -13,6 +13,17 @@ Le constat est livré par défaut comme un **artefact HTML complet**. Il doit po
 
 Dans la conversation, ne donner qu'un résumé : qualification, écart total, trois constats principaux au plus. Si le client ne peut pas afficher d'artefact, rédiger le constat dans la conversation avec le même plan (titres et tableaux Markdown). Pour un document ou un tableur demandé dans Claude, préférer un Doc Claude ou un classeur Claude à un fichier Word ou Excel.
 
+## Identité visuelle Antaser
+
+- Bandeau d'en-tête : le symbole Antaser à gauche, suivi du mot « Antaser » en texte (police système, graisse 700), puis le titre de la page. Coller le symbole tel quel, sans le redessiner ni le recolorer :
+
+  ```html
+  <svg viewBox="0 0 256 256" width="28" height="28" role="img" aria-label="Antaser"><path fill="#0E2F3B" d="M104 28 L152 28 L174.68 82 L81.32 82 Z M77.12 92 L121.12 92 L104.32 132 L60.32 132 Z M134.88 92 L178.88 92 L195.68 132 L151.68 132 Z M37.64 186 L81.64 186 L64 228 L20 228 Z M174.36 186 L218.36 186 L236 228 L192 228 Z"/><path fill="#16A394" d="M56.12 142 L199.88 142 L214.16 176 L41.84 176 Z"/></svg>
+  ```
+
+- Couleurs : titres et bandeau en pétrole `#0E2F3B` ; filets et repères en lagune `#16A394` ; liens et libellés d'accent en lagune foncée `#0B7A6F` (lisible sur blanc). Fond blanc ; à l'impression, aucun fond coloré.
+- Le logo identifie l'outil qui a produit la page, pas l'administration : n'y ajouter aucun emblème, sceau ou armoirie officiels.
+
 ## En-tête
 
 - Dossier : numéro BESC/ECTN retenu, BL, conteneurs, numéro et date de la DDU (ou « DDU non disponible »).

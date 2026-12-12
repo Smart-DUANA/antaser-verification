@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/antaser-horizontal-inverse.svg">
+    <img src="assets/antaser-horizontal.svg" alt="Antaser" width="320">
+  </picture>
+</p>
+
 # Antaser — vérification des importations
 
 Plugin de vérification de bout en bout d'une importation au Togo qui a un BESC. Un seul connecteur : **Antaser**, qui donne accès aux BESC et relaie, pour les abonnés actifs, les outils de DUANA (fiscalité, liquidation) et de Lex (corpus douanier). Aucun compte DUANA ni Lex n'est nécessaire.

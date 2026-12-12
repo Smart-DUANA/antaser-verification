@@ -3,6 +3,11 @@
 La version est déclarée dans le frontmatter de `SKILL.md`. Toute modification du
 skill doit incrémenter la version et ajouter une entrée ici (un test l'impose).
 
+## 2.0.2 — 2026-12-12
+
+- `assets/icon.svg` : icône aux couleurs de la nouvelle identité Antaser (symbole « Strates »,
+  pétrole et lagune), affichée par Codex et ChatGPT.
+
 ## 2.0.1 — 2026-09-03
 
 - `references/errors-and-access.md` : précision sur les dossiers absents

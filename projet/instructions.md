@@ -96,7 +96,7 @@ Commence immédiatement, sans demander de confirmation. Charge le skill `projet-
 
 # Livrable
 Une page publiée (artefact HTML), intitulée « Projet de DDU · BL <numéro> ». Elle remplace les livrables Excel et Word. Si l'utilisateur demande un document ou un tableur, préfère un Doc ou un classeur Claude à un fichier Word ou Excel. La page contient :
-1. un bandeau d'identification : BESC, BL, conteneur, navire et ports, importateur, fournisseur, facture, colis et poids, régime ;
+1. un bandeau d'identification, avec le symbole Antaser (section « Identité visuelle Antaser » de `references/constat.md` du skill `verifier-dossier`) : BESC, BL, conteneur, navire et ports, importateur, fournisseur, facture, colis et poids, régime ;
 2. les chiffres clés : FOB, fret, assurance, CAF, total des droits et taxes ;
 3. la déclaration proposée : articles, code de portage, taux DD, poids brut, FOB, fret, assurance, CAF ;
 4. la liquidation détaillée par article, les taxes globales et le total ;

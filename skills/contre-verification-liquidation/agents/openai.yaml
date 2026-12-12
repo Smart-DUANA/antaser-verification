@@ -1,0 +1,11 @@
+interface:
+  display_name: Contre-vérification
+  short_description: Recalcul indépendant de la liquidation
+  default_prompt: Utilise $contre-verification-liquidation pour refaire les calculs de cette liquidation.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+dependencies:
+  tools:
+  - type: mcp
+    value: Antaser
+    description: Connecteur Antaser (https://antaser-mcp.zakarius.com/mcp/) — BESC, et pour les abonnés les outils duana_* et lex_*
