@@ -24,13 +24,16 @@ Notes :
 
 Budget : 1 à 2 appels.
 
-1. Code tarifaire ou SH donné : `lex_hs_lookup` avec `hs_code` et `tec_org` (communauté du pays : `CEDEAO` pour le Togo). Un appel renvoie les lignes, leurs taux, la signification de chaque taxe et la note SH.
+1. Code tarifaire ou SH donné : `lex_hs_lookup` avec `hs_code` (nettoyé : chiffres, points, espaces, tirets) et `tec_org`, toujours (communauté du pays : `CEDEAO` pour le Togo). Un appel renvoie les lignes, leurs taux, la signification de chaque taxe et la note SH.
 2. Description sans code : `lex_search_tec` (avec `tec_id` s'il est connu), puis `lex_hs_lookup` sur le meilleur code.
 3. Rapporter les taux tels que renvoyés, avec le nom de chaque taxe tiré des définitions. Ne calculer un montant de droits que sur demande ; pour un calcul togolais complet (régime, code additionnel, taxes nationales), utiliser `duana_calculate_duties`.
 
 Notes :
 - Si l'utilisateur ne dit pas quel tarif s'applique, demander ou annoncer l'hypothèse : les taux diffèrent entre communautés.
+- Toujours passer `tec_org` : un appel sans lui est refusé. Si le pays du dossier ne dit pas quel tarif s'applique, le demander ; ne jamais en supposer un par défaut.
 - Un code court (2, 4 ou 6 chiffres) renvoie plusieurs lignes : les présenter en liste, ne pas en choisir une en silence.
+- Si `tec.truncated` vaut `true`, il reste des lignes : rappeler avec `offset` = `tec.next_offset` jusqu'à `next_offset` à `null`, ou, mieux, affiner le code (position à 4 ou 6 chiffres plutôt que le chapitre). Ne jamais conclure sur une page de 50 lignes comme si elle était complète.
+- `lex_get_tariff_line` ou `lex_get_tec_rates` qui répond `NOT_A_TARIFF_LINE` : le code est un regroupement. Relire une des `candidates` ou passer par `lex_hs_lookup` sur ce préfixe ; aucun taux n'est affiché pour un regroupement.
 - `found: false` côté tarif signifie que le code n'existe pas dans ce tarif : le dire, ne pas deviner une ligne voisine.
 
 ## 3. Classer une marchandise dans le Système harmonisé

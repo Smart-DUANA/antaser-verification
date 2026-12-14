@@ -16,7 +16,7 @@ Exemples de forme (contenu illustratif) :
 - Système harmonisé : « Système harmonisé 2022, position 01.01, note explicative. »
 - Évaluation : « Avis consultatif 1.1 de l'OMD. »
 
-Garder `content_hash` hors du texte, sauf si l'utilisateur demande une référence vérifiable ; le donner alors exactement tel que renvoyé.
+Garder `content_hash` hors du texte, sauf si l'utilisateur demande une référence vérifiable ; le donner alors exactement tel que renvoyé. Pour un tarif ou le SH, si `content_hash` vaut `null`, citer la version par `document_checksum`.
 
 ## Règles
 

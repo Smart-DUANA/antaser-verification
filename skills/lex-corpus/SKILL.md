@@ -10,7 +10,7 @@ description: >-
   d'évaluation », avec des réponses sourcées et peu d'appels.
 license: MIT (adapté de Smart-DUANA/lex-duana-ai, voir LICENSE)
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   author: Antaser
   upstream: "Smart-DUANA/lex-duana-ai 1.3.0 (MIT)"
 ---
@@ -40,7 +40,7 @@ Si les outils `lex_*` ne sont pas disponibles, ou répondent qu'un abonnement An
 | Un code et un numéro d'article | `lex_get_article` | 1 |
 | Un code et plusieurs numéros | `lex_get_articles_by_numbers` | 1 |
 | Un code et un thème | `lex_semantic_search` avec `code_id` | 2 |
-| Un code tarifaire ou SH, et veut les taux | `lex_hs_lookup` | 1 |
+| Un code tarifaire ou SH, et veut les taux | `lex_hs_lookup`, toujours avec `tec_org` | 1 |
 | Une description, et veut une ligne tarifaire | `lex_search_tec` | 2 |
 | Une description à classer | `lex_search_sh` | 2 à 4 |
 | Une question d'évaluation en douane | `lex_search_valuation` | 2 |

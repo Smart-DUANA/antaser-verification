@@ -91,12 +91,13 @@ Conventions :
 ### `lex_get_tariff_line`
 
 - Paramètres : `tec_id` (*obligatoire*), puis `code` (par exemple `0101.21.00.00`) ou `node_id`.
-- Renvoie : `code`, `level_type`, `designation`, `taxes` (taux tels que publiés), `unite_statistique`, `contexte`, `content_hash`, `status`.
+- Renvoie : `code` (tel que publié), `code_digits` (chiffres seuls), `level_type`, `designation`, `taxes` (taux tels que publiés), `unite_statistique`, `contexte`, `content_hash`, `document_checksum` (empreinte du fichier du tarif servi), `status`.
+- Lu par `code`, seule une ligne tarifaire répond : un code de chapitre, de position ou de sous-position (ou un code complété de zéros qui ne porte aucune ligne, comme `1006.30.00.00`) renvoie `NOT_A_TARIFF_LINE` avec `candidates` (les lignes sous ce code, 20 au plus, chacune avec `code`, `code_digits`, `id`, `designation`), `candidates_total` et `node`. Lu par `node_id`, tout nœud répond : c'est ainsi qu'on lit les notes d'une section ou d'un chapitre.
 
 ### `lex_get_tec_rates`
 
 - Paramètres : `tec_id` (*obligatoire*), `code` (*obligatoire*).
-- Renvoie : `taxes`, `unite_statistique` et `tax_definitions` (signification de chaque clé de taxe, par exemple `dd` = droit de douane), plus `status`.
+- Renvoie : `taxes`, `unite_statistique` et `tax_definitions` (signification de chaque clé de taxe, par exemple `dd` = droit de douane), plus `code`, `code_digits`, `document_checksum` et `status`. Un code qui n'est pas une ligne tarifaire renvoie `NOT_A_TARIFF_LINE` avec `candidates`, comme `lex_get_tariff_line`.
 
 ## Évaluation en douane
 
@@ -120,6 +121,6 @@ Conventions :
 
 ### `lex_hs_lookup`
 
-- Paramètres : `hs_code` (*obligatoire*, 2 à 10 chiffres, points admis), `tec_org` (`UEMOA`, `CEDEAO`, `EAC`, `SACU`, ou un `tec_id`).
-- Renvoie : `tec` (`found`, `lines` avec désignation, `taxes`, `unite_statistique`, définitions des taxes, `content_hash`, `status`) et `sh` (`found`, désignation et notes de la position), plus `tec_org`, `tec_id`, `sh_id` effectivement utilisés. Un code à 10 chiffres donne une ligne ; un code plus court, toutes les lignes sous ce préfixe (bornées). Un côté sans correspondance revient avec `found: false`.
+- Paramètres : `hs_code` (*obligatoire*, 2 à 10 chiffres ; seuls les chiffres, points, espaces et tirets sont admis, tout autre caractère est refusé), `tec_org` (`UEMOA`, `CEDEAO`, `EAC`, `SACU`, un pays qui a son propre tarif, ou un `tec_id`) : **toujours le donner** (`CEDEAO` pour le Togo), un appel sans lui est refusé par `INVALID_INPUT` avec la liste `available_tec_orgs`. Facultatifs : `offset` (0 par défaut) et `limit` (1 à 50, 50 par défaut) pour lire les lignes page par page.
+- Renvoie : `tec` (`found`, `lines` avec `code`, `code_digits`, désignation, `taxes`, `unite_statistique`, définitions des taxes, `content_hash`, `status` ; puis `total`, `offset`, `limit`, `truncated`, `next_offset`, `document_checksum`) et `sh` (`found`, désignation et notes de la position), plus `tec_org`, `tec_id`, `sh_id` effectivement utilisés. Le code exact d'une ligne donne cette ligne ; un code plus court, les lignes sous ce préfixe, 50 au plus par appel. `tec.total` est leur nombre, `tec.truncated` dit s'il en reste et `tec.next_offset` est l'`offset` à repasser pour la suite (`null` quand il n'y en a plus) : une page de 50 lignes n'est pas un résultat complet. Un côté sans correspondance revient avec `found: false`.
 - Usage : la façon la plus économique de répondre à « quels droits sur le code X ».

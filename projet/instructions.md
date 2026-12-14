@@ -13,6 +13,11 @@ Le connecteur Antaser donne trois familles d'outils. Selon le client, leur nom p
   - le Code des douanes du Togo : `code_id: "cdn_togo_2018"` (partie législative) et `"cdn_togo_reglementaire"`.
 
   N'utilise aucun autre tarif ni code, en particulier pas le TEC UEMOA. Cite la ligne à 10 chiffres, l'édition et le statut de publication (staging ou production).
+
+  Trois règles de lecture du tarif :
+  - n'appelle jamais `lex_hs_lookup` sans `tec_org` ; passe un code nettoyé (chiffres, points, espaces ou tirets seulement) ;
+  - si la réponse porte `tec.truncated: true`, il reste des lignes : relis avec `offset` égal à `tec.next_offset`, ou affine le code (4 ou 6 chiffres plutôt que le chapitre) ; 50 lignes ne sont pas un résultat complet ;
+  - l'erreur `NOT_A_TARIFF_LINE` signale un regroupement, pas un code introuvable : relis l'une des `candidates` ou passe par `lex_hs_lookup` sur ce préfixe. N'affiche jamais de taux pour un regroupement.
 - **`duana_*` : la fiscalité et la liquidation.** Lecture du XML SYDONIA, régimes, codes additionnels, barème des taxes, liquidation et simulation. DUANA n'embarque aucun tarif : passe-lui toujours le taux de DD lu dans Lex (`dd_rate`, en fraction : 0.05 = 5 %). Ses liquidations sont indicatives et servent au contrôle croisé. En cas de divergence avec Lex, Lex prime et l'écart est signalé.
 
 N'utilise aucun autre connecteur DUANA ou Lex, même s'il est activé.
