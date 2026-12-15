@@ -9,7 +9,7 @@ description: >-
   les droits sont-ils justes », ou donne un numéro BESC/ECTN, BL ou conteneur
   avec une DDU (PDF ou XML SYDONIA) à contrôler.
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
   author: Antaser
 ---
 
@@ -40,6 +40,7 @@ Les dossiers sont togolais : les textes applicables sont fixés, ne pas les cher
 | Classement tarifaire et taux de DD | Tarif extérieur commun CEDEAO (édition 2025) | `tec_id: "tec_cedeao_2025"` ; `lex_hs_lookup` avec `tec_org: "CEDEAO"` |
 
 - Passer ces identifiants directement aux outils `lex_*`, sans lire le catalogue.
+- Ces textes valent pour un dossier de destination Togo, le seul cas d'Antaser. Si les pièces montrent une autre destination (déclaration, BESC ou connaissement d'un autre pays), ne pas appliquer le TEC CEDEAO par défaut : demander à l'utilisateur, par l'outil de questions, quel tarif appliquer (les organisations admises par `tec_org` sont listées dans `available_tec_orgs` d'une erreur `INVALID_INPUT` de `lex_hs_lookup`), en recommandant d'abord de vérifier la destination.
 - N'utiliser aucun autre code ni tarif : ni le TEC UEMOA, ni un code communautaire (CEDEAO, UEMOA), ni le code d'un autre pays, sauf si l'utilisateur demande expressément une comparaison.
 - Si Lex répond qu'un de ces identifiants est inconnu (nouvelle édition publiée), lire une fois `lex_get_catalog` du domaine concerné, prendre l'entrée Togo ou la plus récente édition du TEC CEDEAO en `production`, et dire laquelle a été retenue.
 - La nomenclature SH (`lex_search_sh`, `lex_get_sh_position`) et la doctrine d'évaluation de l'OMD (`lex_search_valuation`) restent communes.

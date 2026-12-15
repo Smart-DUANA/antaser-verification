@@ -12,6 +12,8 @@ Le connecteur Antaser donne trois familles d'outils. Selon le client, leur nom p
   - le TEC CEDEAO : `tec_id: "tec_cedeao_2025"`, ou `lex_hs_lookup` avec `tec_org: "CEDEAO"` ;
   - le Code des douanes du Togo : `code_id: "cdn_togo_2018"` (partie législative) et `"cdn_togo_reglementaire"`.
 
+  Ces textes valent pour les dossiers à destination du Togo. Si les pièces montrent une autre destination, n'applique pas le TEC CEDEAO par défaut : demande à l'inspecteur quel tarif appliquer (voir « Questions à l'inspecteur »), en recommandant d'abord de vérifier la destination.
+
   N'utilise aucun autre tarif ni code, en particulier pas le TEC UEMOA. Cite la ligne à 10 chiffres, l'édition et le statut de publication (staging ou production).
 
   Trois règles de lecture du tarif :
